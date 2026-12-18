@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}{% if profile %}{{ profile.full_name }} | {{ profile.title }}{% else %}Portfolio{% endif %}{% endblock %}
+
+{% block content %}
+
+<section id="home" class="relative overflow-hidden">
+  <div class="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-electric-500/20 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-24 md:py-32">
+    {% if profile %}
+      <span class="inline-block rounded-full border border-electric-500/40 bg-electric-500/10 px-4 py-1 text-sm font-medium text-electric-600 dark:text-electric-400">
+        {{ profile.get_availability_display }}
+      </span>
+
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl dark:text-white">
+        Hi, I'm <span class="bg-gradient-to-r from-electric-500 to-cyan-400 bg-clip-text text-transparent">{{ profile.full_name }}</span>
+      </h1>
+
+      <p class="mt-4 text-xl font-semibold text-slate-700 md:text-2xl dark:text-slate-200">{{ profile.title }}</p>
+
+      {% if profile.tagline %}
+        <p class="mt-2 text-lg text-electric-600 dark:text-electric-400">{{ profile.tagline }}</p>
+      {% endif %}
+
+      <p class="mt-6 max-w-2xl text-base leading-relaxed md:text-lg">{{ profile.short_intro }}</p>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#projects" class="rounded-xl bg-electric-500 px-6 py-3 font-semibold text-white transition hover:bg-electric-600">View My Work</a>
+        {% if profile.resume %}
+          <a href="{{ profile.resume.url }}" download class="rounded-xl border border-slate-300 px-6 py-3 font-semibold transition hover:border-electric-500 dark:border-white/20">Download Resume</a>
+        {% endif %}
+        <a href="#contact" class="rounded-xl border border-slate-300 px-6 py-3 font-semibold transition hover:border-electric-500 dark:border-white/20">Get in Touch</a>
+      </div>
+
+      {% if social_links %}
+        <div class="mt-10 flex flex-wrap gap-5 text-sm font-medium">
+          {% for link in social_links %}
+            <a href="{{ link.url }}" target="_blank" rel="noopener" class="hover:text-electric-500">{{ link.name }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% else %}
+      <h1 class="text-3xl font-bold">No profile yet</h1>
+      <p class="mt-4">Add your profile from the admin panel at /admin/.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="about" class="mx-auto max-w-6xl px-4 py-20">
+  <h2 class="text-3xl font-bold text-slate-900 dark:text-white">About Me</h2>
+
+  {% if profile and profile.about_text %}
+    <div class="mt-8 grid gap-10 md:grid-cols-3">
+      <div class="md:col-span-2">
+        <p class="whitespace-pre-line text-base leading-relaxed md:text-lg">{{ profile.about_text }}</p>
+      </div>
+
+      {% if profile.career_objective %}
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Career Objective</h3>
+          <p class="mt-3 whitespace-pre-line text-sm leading-relaxed">{{ profile.career_objective }}</p>
+        </div>
+      {% endif %}
+    </div>
+  {% else %}
+    <p class="mt-10 rounded-xl border border-dashed border-slate-300 p-8 text-center dark:border-white/20">
+      About section will appear here soon.
+    </p>
+  {% endif %}
+</section>
+
+<section id="services" class="mx-auto max-w-6xl px-4 py-20">
+  <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Services</h2>
+  <p class="mt-2 text-slate-500 dark:text-slate-400">How I can help your business.</p>
+
+  {% if services %}
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for service in services %}
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-navy-900">
+          <span class="text-4xl">{{ service.icon }}</span>
+          <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white">{{ service.title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed">{{ service.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-10 rounded-xl border border-dashed border-slate-300 p-8 text-center dark:border-white/20">
+      Services will appear here soon.
+    </p>
+  {% endif %}
+</section>
+
+<section id="skills" class="mx-auto max-w-6xl px-4 py-20">
+  <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Skills</h2>
+
+  {% if skill_categories %}
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for category in skill_categories %}
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{{ category.name }}</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {% for skill in category.skills.all %}
+              <span class="rounded-md bg-electric-500/10 px-3 py-1 text-sm font-medium text-electric-600 dark:text-electric-400">{{ skill.name }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-10 rounded-xl border border-dashed border-slate-300 p-8 text-center dark:border-white/20">
+      Skills will appear here soon.
+    </p>
+  {% endif %}
+</section>
+
+<section id="projects" class="mx-auto max-w-6xl px-4 py-20">
+  <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Projects</h2>
+  <p class="mt-2 text-slate-500 dark:text-slate-400">A selection of things I have built.</p>
+
+  {% if projects %}
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for project in projects %}
+        <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-navy-900">
+          <div class="flex h-36 items-center justify-center bg-gradient-to-br
+            {% if project.gradient == 'blue' %}from-blue-600 to-cyan-400
+            {% elif project.gradient == 'indigo' %}from-indigo-600 to-blue-400
+            {% elif project.gradient == 'cyan' %}from-cyan-600 to-teal-300
+            {% elif project.gradient == 'emerald' %}from-emerald-600 to-lime-300
+            {% elif project.gradient == 'orange' %}from-orange-600 to-amber-300
+            {% else %}from-pink-600 to-rose-300{% endif %}">
+            <span class="text-5xl">{{ project.icon }}</span>
+          </div>
+
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-electric-600 dark:text-electric-400">
+                {% if project.category %}{{ project.category.name }}{% endif %}
+              </span>
+              <span class="rounded-full bg-slate-100 px-2 py-1 dark:bg-white/10">{{ project.get_status_display }}</span>
+            </div>
+
+            <h3 class="mt-3 text-xl font-semibold text-slate-900 dark:text-white">{{ project.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{{ project.short_description }}</p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              {% for tech in project.technologies_list %}
+                <span class="rounded-md bg-electric-500/10 px-2 py-1 text-xs font-medium text-electric-600 dark:text-electric-400">{{ tech }}</span>
+              {% endfor %}
+            </div>
+
+            <div class="mt-auto flex gap-4 pt-6 text-sm font-medium">
+              {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener" class="hover:text-electric-500">Live Demo</a>{% endif %}
+              {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" rel="noopener" class="hover:text-electric-500">GitHub</a>{% endif %}
+              {% if project.video_url %}<a href="{{ project.video_url }}" target="_blank" rel="noopener" class="hover:text-electric-500">Video</a>{% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-10 rounded-xl border border-dashed border-slate-300 p-8 text-center dark:border-white/20">
+      Projects will appear here soon.
+    </p>
+  {% endif %}
+</section>
+
+<section id="experience" class="mx-auto max-w-6xl px-4 py-20">
+  <div class="grid gap-12 lg:grid-cols-2">
+
+    <div>
+      <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Experience</h2>
+      {% if experiences %}
+        <div class="mt-8 space-y-6 border-l-2 border-electric-500/40 pl-6">
+          {% for exp in experiences %}
+            <div>
+              <p class="text-sm font-medium text-electric-600 dark:text-electric-400">
+                {{ exp.start_date|date:"M Y" }} - {% if exp.is_current %}Present{% elif exp.end_date %}{{ exp.end_date|date:"M Y" }}{% endif %}
+                &middot; {{ exp.get_type_display }}
+              </p>
+              <h3 class="mt-1 text-lg font-semibold text-slate-900 dark:text-white">{{ exp.position }}</h3>
+              <p class="text-sm">{{ exp.organization }}</p>
+              {% if exp.description %}
+                <p class="mt-2 whitespace-pre-line text-sm leading-relaxed">{{ exp.description }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="mt-8 rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm dark:border-white/20">
+          Experience will appear here soon.
+        </p>
+      {% endif %}
+    </div>
+
+    <div>
+      <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Education</h2>
+      {% if educations %}
+        <div class="mt-8 space-y-6 border-l-2 border-electric-500/40 pl-6">
+          {% for edu in educations %}
+            <div>
+              <p class="text-sm font-medium text-electric-600 dark:text-electric-400">
+                {{ edu.start_year }} - {% if edu.end_year %}{{ edu.end_year }}{% else %}Present{% endif %}
+              </p>
+              <h3 class="mt-1 text-lg font-semibold text-slate-900 dark:text-white">{{ edu.degree }}</h3>
+              <p class="text-sm">{{ edu.institution }}{% if edu.field_of_study %} &middot; {{ edu.field_of_study }}{% endif %}</p>
+              {% if edu.description %}
+                <p class="mt-2 whitespace-pre-line text-sm leading-relaxed">{{ edu.description }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="mt-8 rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm dark:border-white/20">
+          Education will appear here soon.
+        </p>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<section id="certifications" class="mx-auto max-w-6xl px-4 py-20">
+  <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Certifications</h2>
+
+  {% if certifications %}
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for cert in certifications %}
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-navy-900">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">{{ cert.name }}</h3>
+          <p class="mt-1 text-sm">{{ cert.issuer }}</p>
+          {% if cert.issue_date %}
+            <p class="mt-1 text-xs text-electric-600 dark:text-electric-400">{{ cert.issue_date|date:"M Y" }}</p>
+          {% endif %}
+          {% if cert.credential_url %}
+            <a href="{{ cert.credential_url }}" target="_blank" rel="noopener" class="mt-4 inline-block text-sm font-medium hover:text-electric-500">View Credential</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-10 rounded-xl border border-dashed border-slate-300 p-8 text-center dark:border-white/20">
+      Certifications will appear here soon.
+    </p>
+  {% endif %}
+</section>
+
+<section id="contact" class="mx-auto max-w-3xl px-4 py-20">
+  <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Get in Touch</h2>
+  <p class="mt-2 text-slate-500 dark:text-slate-400">
+    Have an opportunity or a question? Send me a message{% if profile %} or email me at
+    <a href="mailto:{{ profile.email }}" class="font-medium text-electric-600 hover:underline dark:text-electric-400">{{ profile.email }}</a>{% endif %}.
+  </p>
+
+  {% if sent == "1" %}
+    <p class="mt-6 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-700 dark:text-emerald-300">
+      Thank you! Your message has been sent.
+    </p>
+  {% elif sent == "0" %}
+    <p class="mt-6 rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-sm font-medium text-red-700 dark:text-red-300">
+      Sorry, something went wrong. Please fill in your name, email and message, then try again.
+    </p>
+  {% endif %}
+
+  <form method="post" action="/" class="mt-8 space-y-5">
+    {% csrf_token %}
+
+    <div class="hidden" aria-hidden="true">
+      <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="name" class="mb-1 block text-sm font-medium">Name</label>
+        <input id="name" name="name" type="text" required maxlength="100"
+               class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-electric-500 dark:border-white/15 dark:bg-navy-900 dark:text-white">
+      </div>
+      <div>
+        <label for="email" class="mb-1 block text-sm font-medium">Email</label>
+        <input id="email" name="email" type="email" required maxlength="254"
+               class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-electric-500 dark:border-white/15 dark:bg-navy-900 dark:text-white">
+      </div>
+    </div>
+
+    <div>
+      <label for="subject" class="mb-1 block text-sm font-medium">Subject</label>
+      <input id="subject" name="subject" type="text" maxlength="200"
+             class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-electric-500 dark:border-white/15 dark:bg-navy-900 dark:text-white">
+    </div>
+
+    <div>
+      <label for="message" class="mb-1 block text-sm font-medium">Message</label>
+      <textarea id="message" name="message" rows="5" required maxlength="5000"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-electric-500 dark:border-white/15 dark:bg-navy-900 dark:text-white"></textarea>
+    </div>
+
+    <button type="submit" class="rounded-xl bg-electric-500 px-8 py-3 font-semibold text-white transition hover:bg-electric-600">
+      Send Message
+    </button>
+  </form>
+</section>
+
+{% endblock %}
